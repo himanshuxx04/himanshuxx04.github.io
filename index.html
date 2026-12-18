@@ -179,6 +179,7 @@ footer{display:flex;justify-content:space-between;padding:30px 5vw;background:va
 }
 @media(hover:none){#cur{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js [data-a],.js .wd{opacity:1!important;transform:none!important;clip-path:none!important;filter:none!important}.js [data-a=mask] .mk>span{transform:none!important}}
+@media(max-width:700px){.logo-b,.logo-s{transition:opacity .3s}.hl .logo-b,.hl .logo-s{opacity:0;pointer-events:none}}
 </style>
 </head>
 <body>
@@ -319,5 +320,6 @@ cf.addEventListener('submit',async e=>{e.preventDefault();const d=Object.fromEnt
 const c=document.getElementById('cur');addEventListener('pointermove',e=>{c.style.left=e.clientX+'px';c.style.top=e.clientY+'px'});
 document.querySelectorAll('a,.pc,.tcard,.ec,.pill').forEach(el=>{el.addEventListener('pointerenter',()=>c.classList.add('big'));el.addEventListener('pointerleave',()=>c.classList.remove('big'))});
 </script>
+<script>addEventListener("scroll",function(){document.documentElement.classList.toggle("hl",scrollY>160)},{passive:true})</script>
 </body>
 </html>
