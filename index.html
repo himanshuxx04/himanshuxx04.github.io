@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Himanshu Kumar — Software Engineer & Project Coordinator</title>
+<script>document.documentElement.classList.add('js')</script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--col:150px;--paper:#f3eee3;--ink:#111;--orange:#ff4d1c;--soft:#d9d2c2;--ease:cubic-bezier(.22,.61,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'Bricolage Grotesque',system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:99;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}
+.mono{font-family:'DM Mono',monospace;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:12px 5vw;z-index:50;mix-blend-mode:difference;color:#fff}
+header nav{margin-left:auto}header a{margin-left:26px;position:relative}
+header a::after{content:"";position:absolute;left:0;bottom:-3px;height:1px;width:0;background:currentColor;transition:.4s}
+header a:hover::after{width:100%}
+
+
+/* logo: code brackets (blend with background) + orange slash on top */
+.logo-b,.logo-s{position:fixed;top:14px;left:5vw;width:60px;height:44px;display:block}
+.logo-b{z-index:50;mix-blend-mode:difference;pointer-events:none}
+.logo-s{z-index:51}
+.logo-b svg,.logo-s svg{width:100%;height:100%;overflow:visible}
+.logo-b polyline{stroke-dasharray:90;stroke-dashoffset:90;animation:lg 1.4s var(--ease) .3s forwards}
+.logo-s line{stroke-dasharray:60;stroke-dashoffset:60;animation:lg 1.2s var(--ease) 1s forwards}
+@keyframes lg{to{stroke-dashoffset:0}}
+.logo-s:hover line{transform:translateX(5px) rotate(8deg);transform-origin:55px 40px;transition:.5s var(--ease)}
+html:not(.js) .logo-b polyline,html:not(.js) .logo-s line{stroke-dashoffset:0}
+.flogo{width:54px;height:40px}
+@media(prefers-reduced-motion:reduce){.logo-b polyline,.logo-s line{stroke-dashoffset:0}}
+/* ---------- reveal engine: each section picks its own style via data-a ---------- */
+.js [data-a]{opacity:0;transition:opacity 1.4s var(--ease),transform 1.4s var(--ease),clip-path 1.5s var(--ease),filter 1.4s var(--ease)}
+.js [data-a=up]{transform:translateY(40px)}
+.js [data-a=left]{transform:translateX(-90px)}
+.js [data-a=right]{transform:translateX(90px)}
+.js [data-a=clip]{opacity:1;clip-path:inset(100% 0 0 0);transform:translateY(30px)}
+.js [data-a=flip]{transform:perspective(900px) rotateX(-80deg) translateY(30px);transform-origin:top center}
+.js [data-a=pop]{transform:scale(.3)}
+.js [data-a=mask]{opacity:1}
+.js [data-a].in{opacity:1;transform:none;clip-path:inset(-30px);filter:none}
+.mk{display:block;overflow:hidden}.mk>span{display:inline-block}
+.js [data-a=mask] .mk>span{transform:translateY(110%);transition:transform 1.5s var(--ease)}
+.js [data-a=mask].in .mk>span{transform:none}
+.js .wd{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(14px);transition:opacity 1.2s var(--ease),filter 1.2s var(--ease),transform 1.2s var(--ease)}
+.js .wr.in .wd{opacity:1;filter:none;transform:none}
+/* ---------- hero ---------- */
+.hero{min-height:100vh;padding:16vh 5vw 8vh;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.hero h1{font-weight:800;font-size:clamp(3.4rem,13.5vw,12.5rem);line-height:.86;letter-spacing:-.045em}
+.line{display:block;overflow:hidden}
+.line span{display:inline-block;animation:up 1.6s var(--ease) backwards}
+.line:nth-child(2) span{animation-delay:.2s}.line:nth-child(3) span{animation-delay:.4s}
+@keyframes up{from{transform:translateY(105%)}}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-top:6vh;animation:fade 1.6s 1s backwards}
+@keyframes fade{from{opacity:0}}
+.hero-bottom p{max-width:470px;font-size:1.15rem;line-height:1.45}
+.badge{position:absolute;right:6vw;top:22vh;width:150px;height:150px}
+.badge svg{width:100%;height:100%;animation:spin 26s linear infinite}
+.badge text{font-family:'DM Mono';font-size:11.5px;letter-spacing:3px;text-transform:uppercase;fill:var(--ink)}
+.badge b{position:absolute;inset:0;display:grid;place-items:center;font-size:2.2rem;color:var(--orange)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.marquee{background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap;padding:18px 0;transform:rotate(-1.4deg);margin:2vh -2vw 0;border-block:3px solid var(--orange)}
+.marquee div{display:inline-block;animation:slide 45s linear infinite;font-size:1.7rem;font-weight:600}
+.marquee i{color:var(--orange);font-style:normal;margin:0 26px}
+@keyframes slide{to{transform:translateX(-50%)}}
+section{padding:14vh 5vw 10vh;position:relative}
+.head{display:grid;grid-template-columns:var(--col) 1fr;gap:20px;margin-bottom:7vh;align-items:baseline}
+.head h2{font-weight:800;font-size:clamp(2.2rem,6vw,5rem);letter-spacing:-.035em;line-height:1}
+.head h2 em{font-style:normal;color:var(--orange)}
+/* ---------- 1. ABOUT: words fade in from blur, stats underline draws ---------- */
+.about{display:grid;grid-template-columns:var(--col) 1fr;gap:20px}
+.about .txt{font-size:clamp(1.4rem,3vw,2.4rem);line-height:1.22;font-weight:600;letter-spacing:-.02em;max-width:1000px}
+.about .txt mark{background:none;color:var(--orange)}
+.counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin-top:9vh;gap:0}
+.counts div{padding:26px 24px 12px 28px;position:relative}
+.counts div:first-child{padding-left:0}
+.counts div::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform 1.6s var(--ease)}
+.counts div:first-child::before{left:0}
+.counts div.in::before,html:not(.js) .counts div::before{transform:none}
+.counts b{display:block;font-size:clamp(3rem,6vw,5.2rem);font-weight:800;line-height:1;letter-spacing:-.04em}
+.counts span{display:block;margin-top:10px;color:#555;max-width:210px;font-size:.95rem}
+/* ---------- 2. PROJECTS: dark section, cards unveil from bottom, orange flood on hover ---------- */
+.dark{background:var(--ink);color:var(--paper)}
+.dark .head h2 em,.dark .mono{color:var(--orange)}
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.pc{position:relative;border:1px solid rgba(255,255,255,.22);border-radius:6px;padding:34px 32px 30px;min-height:330px;display:flex;flex-direction:column;overflow:hidden;transition:background .6s var(--ease),color .6s var(--ease),transform .6s var(--ease),border-color .6s}
+.pc .n{font-weight:800;font-size:5.5rem;line-height:.9;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.35);transition:.6s var(--ease)}
+.pc h3{font-size:clamp(1.7rem,3vw,2.5rem);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:auto 0 8px;padding-top:30px}
+.pc small{font-family:'DM Mono';font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;opacity:.65;display:block;margin-bottom:12px}
+.pc p{opacity:.8;line-height:1.45;max-width:440px}
+.pc .open{margin-top:18px;font-family:'DM Mono';font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--orange);transition:.6s var(--ease)}
+.pc:hover .open{color:var(--ink);letter-spacing:.12em}
+.pc .arr{position:absolute;top:30px;right:30px;font-size:2rem;color:var(--orange);transition:.6s var(--ease)}
+.pc:hover{background:var(--orange);color:var(--ink);border-color:var(--orange)}
+.js .pc.in:hover,.pc:hover{transform:translateY(-8px)}
+.pc:hover .n{-webkit-text-stroke-color:var(--ink)}.pc:hover .arr{color:var(--ink);transform:rotate(45deg) scale(1.2)}
+/* ---------- 3. PATH: timeline line draws with scroll, cards slide in from alternating sides ---------- */
+.tl{position:relative;max-width:1100px;margin:0 auto}
+.tl::before,.tl .fill{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:var(--soft)}
+.tl .fill{background:var(--orange);transform-origin:top;transform:scaleY(var(--p,1))}
+.js .tl .fill{transform:scaleY(var(--p,0))}
+.tli{display:grid;grid-template-columns:1fr 70px 1fr;align-items:center;margin-bottom:6vh;position:relative;z-index:1}
+.tcard{background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:26px 28px;box-shadow:8px 8px 0 var(--ink);transition-property:opacity,transform,clip-path,filter,box-shadow}
+.tcard:hover{box-shadow:12px 12px 0 var(--orange)}
+.tcard .mono{color:var(--orange)}.tcard h3{font-size:1.6rem;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:6px 0 2px}
+.tcard .co{opacity:.65;font-size:.95rem;margin-bottom:10px}.tcard p{line-height:1.45;opacity:.85}
+.tdot{width:26px;height:26px;border-radius:50%;background:var(--paper);border:5px solid var(--orange);justify-self:center;box-shadow:0 0 0 8px var(--paper)}
+.tli:nth-child(odd) .tcard{grid-column:1}.tli:nth-child(odd) .tdot{grid-column:2;grid-row:1}
+.tli:nth-child(even) .tcard{grid-column:3;grid-row:1}.tli:nth-child(even) .tdot{grid-column:2;grid-row:1}
+/* ---------- 4. EDUCATION: orange section, certificate cards flip up ---------- */
+.orange{background:var(--orange);color:var(--ink)}
+.orange .head h2 em{color:var(--paper)}.orange .mono{color:var(--ink)}
+.egrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px;perspective:1200px}
+.ec{background:var(--paper);border-radius:20px;padding:28px;border:2px solid var(--ink);transition-property:opacity,transform,clip-path,filter,box-shadow;box-shadow:0 0 0 var(--ink)}
+.ec:hover{box-shadow:7px 7px 0 var(--ink)}
+.ec .yr{font-family:'DM Mono';font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:5px 12px;border-radius:99px;display:inline-block}
+.ec h3{font-size:1.5rem;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:16px 0 4px}
+.ec small{display:block;font-family:'DM Mono';font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;opacity:.6;margin-bottom:12px}
+.ec p{line-height:1.45;opacity:.85;font-size:.97rem}
+
+/* ---------- 4. EDUCATION: stacked cards pile up as you scroll ---------- */
+.edu{background:#e9e2d2}
+.stack{position:relative;padding-bottom:6vh}
+.sc{position:sticky;top:calc(96px + var(--i)*26px);display:grid;grid-template-columns:230px 1.2fr 1fr;gap:34px;align-items:center;min-height:260px;padding:38px 44px;border-radius:26px;margin-bottom:34px;border:2px solid var(--ink);transform-origin:top center;will-change:transform;box-shadow:0 -14px 40px -22px rgba(0,0,0,.35)}
+.sc .sy{font-weight:800;font-size:clamp(2.4rem,4.4vw,4.2rem);letter-spacing:-.05em;line-height:.95}
+.sc h3{font-size:clamp(1.5rem,2.6vw,2.2rem);font-weight:800;letter-spacing:-.03em;line-height:1.08}
+.sc small{display:block;margin-top:10px;font-family:'DM Mono';font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.sc p{line-height:1.5;opacity:.88;max-width:420px}
+.sc .sn{position:absolute;top:20px;right:30px;font-family:'DM Mono';font-size:.78rem;opacity:.55}
+.k1{background:var(--ink);color:var(--paper)}.k1 .sy{color:var(--orange)}
+.k2{background:var(--paper)}
+.k3{background:var(--orange)}
+.k4{background:#d9d2c2}
+.k5{background:var(--ink);color:var(--paper)}.k5 .sy{color:var(--orange)}
+.k6{background:var(--paper);border-style:dashed}
+@media(max-width:860px){.sc{grid-template-columns:1fr;gap:12px;padding:28px 24px;min-height:0;top:calc(80px + var(--i)*18px)}}
+/* ---------- 5. TOOLBOX: pills pop in with a springy overshoot ---------- */
+.tb{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:40px 30px}
+.tb h4{font-family:'DM Mono';font-weight:500;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pill{border:2px solid var(--ink);border-radius:99px;padding:8px 16px;font-weight:600;font-size:1rem;cursor:default;transition-property:opacity,transform,clip-path,filter,background,color}
+.js .pill[data-a]{transition:opacity .9s var(--ease),transform 1s cubic-bezier(.34,1.56,.64,1),background .3s,color .3s}
+.pill:hover{background:var(--ink);color:var(--paper)}
+/* ---------- 6. CONTACT: dark, text rises from a mask, details/form slide from sides ---------- */
+.contact{background:var(--ink);color:var(--paper);padding-top:16vh}
+.contact .mono{color:var(--orange)}
+.contact a.big{display:block;font-weight:800;font-size:clamp(2.8rem,10.5vw,10rem);letter-spacing:-.05em;line-height:.92;transition:.5s var(--ease);word-break:break-word}
+.contact a.big:hover{color:var(--orange);letter-spacing:-.02em}
+.cgrid{display:grid;grid-template-columns:1fr 1.2fr;gap:6vw;margin-top:9vh;border-top:1px solid rgba(255,255,255,.25);padding-top:5vh}
+.details dl{display:grid;gap:22px}
+.details dt{font-family:'DM Mono',monospace;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);margin-bottom:4px}
+.details dd{font-size:1.35rem;font-weight:600;letter-spacing:-.01em;word-break:break-word}
+.details dd a{border-bottom:2px solid transparent;transition:.3s}.details dd a:hover{color:var(--orange);border-color:var(--orange)}
+.form{display:grid;gap:22px}
+.field{position:relative}
+.field input,.field textarea{width:100%;background:transparent;border:0;border-bottom:2px solid rgba(255,255,255,.5);padding:22px 0 10px;font:600 1.25rem 'Bricolage Grotesque',sans-serif;color:var(--paper);outline:none;border-radius:0;resize:vertical}
+.field label{position:absolute;left:0;top:22px;font-family:'DM Mono',monospace;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:#aaa;pointer-events:none;transition:.3s}
+.field input:focus+label,.field input:not(:placeholder-shown)+label,.field textarea:focus+label,.field textarea:not(:placeholder-shown)+label{top:0;font-size:.68rem;color:var(--orange)}
+.field::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--orange);transition:width .5s}
+.field:focus-within::after{width:100%}
+.send{justify-self:start;display:inline-flex;align-items:center;gap:14px;background:var(--orange);color:var(--ink);border:0;padding:18px 34px;border-radius:999px;font:700 1.05rem 'Bricolage Grotesque',sans-serif;cursor:pointer;transition:.4s}
+.send:hover{background:var(--paper);transform:translateY(-3px) rotate(-1deg);box-shadow:6px 6px 0 var(--orange)}
+.send:disabled{opacity:.6;cursor:wait}.send span{transition:.4s}.send:hover span{transform:translateX(6px)}
+#status{font-family:'DM Mono',monospace;font-size:.85rem;min-height:1.2em}#status.ok{color:#5be08a}#status.err{color:#ff8a70}
+.hp{position:absolute;left:-9999px}
+.links{display:flex;gap:28px;margin-top:6vh;flex-wrap:wrap}
+.links a{border-bottom:2px solid var(--paper);padding-bottom:3px;transition:.3s}.links a:hover{color:var(--orange);border-color:var(--orange)}
+footer{display:flex;justify-content:space-between;padding:30px 5vw;background:var(--ink);color:#999;border-top:1px solid rgba(255,255,255,.15);flex-wrap:wrap;gap:10px}
+#cur{position:fixed;width:16px;height:16px;border-radius:50%;background:var(--orange);pointer-events:none;z-index:100;transform:translate(-50%,-50%);transition:width .3s,height .3s;mix-blend-mode:multiply}
+#cur.big{width:70px;height:70px}
+@media(max-width:860px){
+  .head,.about{grid-template-columns:1fr}.pgrid{grid-template-columns:1fr}.cgrid{grid-template-columns:1fr}.badge{display:none}header a:not(:last-child){display:none}
+  .tl::before,.tl .fill{left:14px}.tli{grid-template-columns:36px 1fr}.tli .tdot{grid-column:1!important;grid-row:1!important;justify-self:start}.tli .tcard{grid-column:2!important;grid-row:1!important}
+  .js [data-a=left],.js [data-a=right]{transform:translateX(50px)}
+}
+@media(hover:none){#cur{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js [data-a],.js .wd{opacity:1!important;transform:none!important;clip-path:none!important;filter:none!important}.js [data-a=mask] .mk>span{transform:none!important}}
+</style>
+</head>
+<body>
+<div id="cur"></div>
+<span class="logo-b" aria-hidden="true"><svg viewBox="0 0 110 80"><polyline points="30,18 10,40 30,62" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="80,18 100,40 80,62" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<a class="logo-s" href="#top" aria-label="Himanshu Kumar — home"><svg viewBox="0 0 110 80"><line x1="62" y1="14" x2="48" y2="66" stroke="#ff4d1c" stroke-width="8" stroke-linecap="round"/></svg></a>
+<header class="mono">
+  
+  <nav><a href="#about">About</a><a href="#work">Projects</a><a href="#path">Path</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+</header>
+
+<div class="hero" id="top">
+  <div class="badge"><svg viewBox="0 0 150 150"><defs><path id="c" d="M75,75 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs><text><textPath href="#c" textLength="356" lengthAdjust="spacing">open to work · open to work · </textPath></text></svg><b>↘</b></div>
+  <h1><span class="line"><span>Code that</span></span><span class="line"><span><em>ships.</em> Teams</span></span><span class="line"><span>that sync.</span></span></h1>
+  <div class="hero-bottom">
+    <p><b>Himanshu Kumar</b> — software engineer &amp; project coordinator. I build smart apps and websites with Java, React and AI, and automate project coordination so every release ships on schedule.</p>
+    <div class="mono">B.Tech CSE '26<br>Chandigarh, India</div>
+  </div>
+</div>
+<div class="marquee"><div id="mq">Software Engineer<i>✱</i>Project Coordinator<i>✱</i>Java<i>✱</i>Spring Boot<i>✱</i>React<i>✱</i>Agile<i>✱</i>QC / QA<i>✱</i>Automation<i>✱</i>Software Engineer<i>✱</i>Project Coordinator<i>✱</i>Java<i>✱</i>Spring Boot<i>✱</i>React<i>✱</i>Agile<i>✱</i>QC / QA<i>✱</i>Automation<i>✱</i>Software Engineer<i>✱</i>Project Coordinator<i>✱</i>Java<i>✱</i>Spring Boot<i>✱</i>React<i>✱</i>Agile<i>✱</i>QC / QA<i>✱</i>Automation<i>✱</i>Software Engineer<i>✱</i>Project Coordinator<i>✱</i>Java<i>✱</i>Spring Boot<i>✱</i>React<i>✱</i>Agile<i>✱</i>QC / QA<i>✱</i>Automation<i>✱</i></div></div>
+
+<!-- 1 ABOUT : blur-in words + drawing underline -->
+<section id="about">
+  <div class="about">
+    <div class="mono" data-a="up">(01) About</div>
+    <div>
+      <p class="txt wr" id="aboutTxt">I turn requirements into <mark>working features</mark>, track delivery with stakeholders, and remove manual work with <mark>automation</mark>. Engineer's hands, coordinator's head.</p>
+      <div class="counts">
+        <div data-a="up"><b data-to="30" data-s="%+">30%+</b><span>faster UI load time at BringleTech (React)</span></div>
+        <div data-a="up"><b data-to="40" data-s="%">40%</b><span>less manual reporting via Google Sheets automation</span></div>
+        <div data-a="up"><b data-to="99" data-s="%+">99%+</b><span>accuracy on client Amazon PPC &amp; sales reports</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 PROJECTS : dark, cards unveil from bottom -->
+<section id="work" class="dark">
+  <div class="head"><div class="mono" data-a="up">(02) Work</div><h2 data-a="mask"><span class="mk"><span>My <em>projects</em></span></span></h2></div>
+  <div class="pgrid">
+    <div class="pc" data-a="clip"><span class="n">01</span><h3>ServCrews</h3><small>Java · Spring Boot · React · MySQL</small><p>Full-stack home services booking platform with authentication, bookings and real-time status tracking.</p></div>
+    <div class="pc" data-a="clip"><span class="n">02</span><h3>FinSphere</h3><small>AI-assisted · B.Tech major project</small><p>AI-driven fintech app with data dashboards and automated financial workflows.</p></div>
+    <div class="pc" data-a="clip"><span class="n">03</span><h3>Solace Forever</h3><small>Faspin's own urns brand</small><p>Product, pricing and keyword research that guided listing, ad spend and inventory decisions.</p></div>
+    <div class="pc" data-a="clip"><span class="n">04</span><h3>Hola Prime</h3><small>SEO research</small><p>Keyword and competitor research for the content plan, plus brand sentiment tracking.</p></div>
+  </div>
+</section>
+
+<!-- 3 PATH : timeline draws on scroll, cards slide from alternating sides -->
+<section id="path">
+  <div class="head"><div class="mono" data-a="up">(03) Path</div><h2 data-a="mask"><span class="mk"><span>Where I've <em>worked</em></span></span></h2></div>
+  <div class="tl" id="tl">
+    <div class="tli"><div class="tcard" data-a="left"><div class="mono">Mar – Oct 2026</div><h3>QC Executive &amp; Research Analyst</h3><div class="co">Faspin Technologies</div><p>99%+ accurate PPC and sales reports; coordinated PPC and SEO teams.</p></div><div class="tdot" data-a="pop"></div></div>
+    <div class="tli"><div class="tcard" data-a="right"><div class="mono">Jan – Mar 2026</div><h3>React Developer Intern</h3><div class="co">BringleTech</div><p>30%+ faster UI load time; responsive e-commerce screens in Agile sprints.</p></div><div class="tdot" data-a="pop"></div></div>
+    <div class="tli"><div class="tcard" data-a="left"><div class="mono">Jul – Sep 2024</div><h3>Java Backend Intern</h3><div class="co">ThinkNEXT Technologies</div><p>Full-stack modules in Spring Boot; 40% less manual reporting.</p></div><div class="tdot" data-a="pop"></div></div>
+    <div class="tli"><div class="tcard" data-a="right"><div class="mono">Aug – Oct 2023</div><h3>Java Developer Trainee</h3><div class="co">ThinkNEXT Technologies</div><p>Core Java and OOP; built a Calculator and a University Management System.</p></div><div class="tdot" data-a="pop"></div></div>
+    <div class="fill"></div>
+  </div>
+</section>
+
+<!-- 4 EDUCATION : orange, certificate cards flip up -->
+<section id="education" class="edu">
+  <div class="head"><div class="mono" data-a="up">(04) Education</div><h2 data-a="mask"><span class="mk"><span>Learning &amp; <em>credentials</em></span></span></h2></div>
+  <div class="stack" id="stack">
+    <article class="sc k1" style="--i:0"><div class="sy">2022 – 26</div><div class="sb"><h3>B.Tech, Computer Science &amp; Engineering</h3><small>Kurukshetra University</small></div><p>Data Structures, OOP, Operating Systems, Networks, Compiler Design. Ideathon top-5 finalist out of 50+ teams.</p><span class="sn">01/06</span></article>
+    <article class="sc k2" style="--i:1"><div class="sy">2021 – 22</div><div class="sb"><h3>Higher Secondary (CBSE)</h3><small>Ganpati Convent School · 70%</small></div><p>Physics, Chemistry, Mathematics. Built foundations in logical reasoning and programming.</p><span class="sn">02/06</span></article>
+    <article class="sc k3" style="--i:2"><div class="sy">Sep 2024</div><div class="sb"><h3>Full Stack Java Development</h3><small>ThinkNEXT · ID 867621</small></div><p>Core Java, JDBC, Spring Boot, REST APIs, HTML/CSS/JavaScript, MySQL/MongoDB.</p><span class="sn">03/06</span></article>
+    <article class="sc k4" style="--i:3"><div class="sy">Oct 2025</div><div class="sb"><h3>Cloud Computing with AWS</h3><small>A2IT InternEdge · ID A2ITMH-12198</small></div><p>Amazon Web Services and Linux fundamentals.</p><span class="sn">04/06</span></article>
+    <article class="sc k5" style="--i:4"><div class="sy">Jul 2025</div><div class="sb"><h3>AWS Cloud Practitioner Essentials</h3><small>Amazon Web Services Training</small></div><p>Cloud concepts, core services, security and compliance, billing and pricing.</p><span class="sn">05/06</span></article>
+    <article class="sc k6" style="--i:5"><div class="sy">In progress</div><div class="sb"><h3>AI Automation &amp; Python</h3><small>Currently learning</small></div><p>n8n, Make.com and OpenAI API workflows; Python programming.</p><span class="sn">06/06</span></article>
+  </div>
+</section>
+
+<!-- 5 TOOLBOX : springy pill pop -->
+<section id="skills">
+  <div class="head"><div class="mono" data-a="up">(05) Toolbox</div><h2 data-a="mask"><span class="mk"><span>What I <em>use</em></span></span></h2></div>
+  <div class="tb">
+    <div><h4>Engineering</h4><div class="pills"><span class="pill" data-a="pop">Java</span><span class="pill" data-a="pop">Spring Boot</span><span class="pill" data-a="pop">React.js</span><span class="pill" data-a="pop">JavaScript</span><span class="pill" data-a="pop">SQL</span><span class="pill" data-a="pop">MySQL</span><span class="pill" data-a="pop">REST APIs</span><span class="pill" data-a="pop">Python</span><span class="pill" data-a="pop">Git</span><span class="pill" data-a="pop">Postman</span></div></div>
+    <div><h4>Coordination</h4><div class="pills"><span class="pill" data-a="pop">Agile / Scrum</span><span class="pill" data-a="pop">SDLC</span><span class="pill" data-a="pop">Requirements</span><span class="pill" data-a="pop">Sprint tracking</span><span class="pill" data-a="pop">Stakeholder reporting</span><span class="pill" data-a="pop">Documentation</span><span class="pill" data-a="pop">Quality control</span></div></div>
+    <div><h4>Data</h4><div class="pills"><span class="pill" data-a="pop">Excel</span><span class="pill" data-a="pop">Google Sheets</span><span class="pill" data-a="pop">Pivot tables</span><span class="pill" data-a="pop">XLOOKUP</span><span class="pill" data-a="pop">KPI dashboards</span><span class="pill" data-a="pop">Data validation</span></div></div>
+    <div><h4>Automation &amp; AI</h4><div class="pills"><span class="pill" data-a="pop">n8n</span><span class="pill" data-a="pop">Make.com</span><span class="pill" data-a="pop">Airtable</span><span class="pill" data-a="pop">Apps Script</span><span class="pill" data-a="pop">OpenAI API</span><span class="pill" data-a="pop">Prompt engineering</span></div></div>
+  </div>
+</section>
+
+<!-- 6 CONTACT : dark, masked headline, side slides -->
+<section class="contact" id="contact">
+  <div class="mono" data-a="up" style="margin-bottom:3vh">(06) Contact</div>
+  <a class="big" data-a="mask" href="mailto:himanshu011nbnv@gmail.com"><span class="mk"><span>Let's work</span></span><span class="mk"><span>together ↗</span></span></a>
+  <div class="cgrid">
+    <div class="details" data-a="left"><dl>
+      <div><dt>Email</dt><dd><a href="mailto:himanshu011nbnv@gmail.com">himanshu011nbnv@gmail.com</a></dd></div>
+      <div><dt>Phone</dt><dd><a href="tel:+919311470809">+91 93114 70809</a></dd></div>
+      <div><dt>Location</dt><dd>Chandigarh, India</dd></div>
+      <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/himanshu-k-50022831a/" target="_blank" rel="noopener">himanshu-k-50022831a</a></dd></div>
+      <div><dt>GitHub</dt><dd><a href="https://github.com/himanshuxx04" target="_blank" rel="noopener">himanshuxx04</a></dd></div>
+    </dl></div>
+    <form class="form" id="cf" data-a="right" novalidate>
+      <div class="field"><input id="fn" name="name" placeholder=" " required autocomplete="name"><label for="fn">Your name</label></div>
+      <div class="field"><input id="fe" name="email" type="email" placeholder=" " required autocomplete="email"><label for="fe">Your email</label></div>
+      <div class="field"><input id="fs" name="_subject" placeholder=" "><label for="fs">Subject (optional)</label></div>
+      <div class="field"><textarea id="fm" name="message" rows="4" placeholder=" " required></textarea><label for="fm">Your message</label></div>
+      <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off">
+      <button class="send" type="submit">Send message <span>→</span></button>
+      <div id="status" role="status"></div>
+    </form>
+  </div>
+  <div class="links mono" data-a="up"><a href="mailto:himanshu011nbnv@gmail.com">Email</a><a href="https://www.linkedin.com/in/himanshu-k-50022831a/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/himanshuxx04" target="_blank" rel="noopener">GitHub</a></div>
+</section>
+<footer class="mono"><a href="#top" aria-label="Back to top"><svg class="flogo" viewBox="0 0 110 80"><polyline points="30,18 10,40 30,62" fill="none" stroke="#f3eee3" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="80,18 100,40 80,62" fill="none" stroke="#f3eee3" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><line x1="62" y1="14" x2="48" y2="66" stroke="#ff4d1c" stroke-width="8" stroke-linecap="round"/></svg></a><span>Java · React · AI · Agile</span></footer>
+
+<script>
+// words: split About text for blur-in
+(function(){const p=document.getElementById('aboutTxt');const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w.trim()){f.append(w);return}const s=document.createElement('span');s.className='wd';s.textContent=w;f.append(s)});c.replaceWith(f)}else walk(c)})};walk(p);p.querySelectorAll('.wd').forEach((w,i)=>w.style.transitionDelay=i*70+'ms')})();
+// reveal + counters
+function count(b){if(!b||b.dataset.d)return;b.dataset.d=1;const to=+b.dataset.to,t0=performance.now();(function f(n){const p=Math.min((n-t0)/2400,1);b.textContent=Math.round(to*(1-Math.pow(1-p,3)))+(p===1?b.dataset.s:'');if(p<1)requestAnimationFrame(f)})(t0)}
+function show(el){if(el.classList.contains('in'))return;el.classList.add('in');el.querySelectorAll('b[data-to]').forEach(count);const b=el.matches('b[data-to]')?el:null;if(b)count(b);
+  el.addEventListener('transitionend',()=>{el.style.transitionDelay=''},{once:true})}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){show(e.target);io.unobserve(e.target)}}),{threshold:.15});
+const targets=[...document.querySelectorAll('[data-a],#aboutTxt')];
+document.querySelectorAll('section').forEach(sec=>{let i=0;sec.querySelectorAll('[data-a]').forEach(el=>{const pill=el.classList.contains('pill');el.style.transitionDelay=(pill?Math.min(i%12,11)*55:Math.min(i,4)*160)+'ms';i++})});
+targets.forEach(t=>io.observe(t));
+function sweep(){targets.forEach(el=>{if(el.classList.contains('in'))return;const r=el.getBoundingClientRect();if(r.top<innerHeight*.9&&r.bottom>0)show(el)});
+  const tl=document.getElementById('tl'),r=tl.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.65-r.top)/r.height));tl.style.setProperty('--p',p)}
+addEventListener('scroll',sweep,{passive:true});addEventListener('resize',sweep);addEventListener('load',sweep);setTimeout(sweep,300);
+
+// education: cards underneath scale down a little as the next one covers them
+function stackFx(){const cs=[...document.querySelectorAll('.sc')];cs.forEach((c,i)=>{const nxt=cs[i+1];let s=1;if(nxt){const r=nxt.getBoundingClientRect(),stick=parseFloat(getComputedStyle(nxt).top),d=Math.max(0,Math.min(1,(c.getBoundingClientRect().height+stick-r.top+stick)/ (c.getBoundingClientRect().height)));s=1-d*0.05}c.style.transform='scale('+s+')';c.style.filter=s<1?'brightness('+(0.6+0.4*((s-.95)/.05))+')':'none'})}
+addEventListener('scroll',stackFx,{passive:true});addEventListener('resize',stackFx);stackFx();
+// contact form -> emails you (FormSubmit), with mailto fallback
+const cf=document.getElementById('cf'),st=document.getElementById('status'),TO='himanshu011nbnv@gmail.com';
+cf.addEventListener('submit',async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(cf));if(d._honey)return;
+  if(!d.name.trim()||!/^\S+@\S+\.\S+$/.test(d.email)||!d.message.trim()){st.className='err';st.textContent='Please add your name, a valid email and a message.';return}
+  const btn=cf.querySelector('.send');btn.disabled=true;st.className='';st.textContent='Sending...';
+  try{const r=await fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:d.name,email:d.email,message:d.message,_subject:d._subject||('Portfolio message from '+d.name),_template:'table',_replyto:d.email})});
+    const j=await r.json();if(!r.ok||j.success==='false')throw 0;st.className='ok';st.textContent='Thanks '+d.name.split(' ')[0]+'! Your message was sent. I will reply soon.';cf.reset()}
+  catch(_){st.className='err';st.textContent='Could not send directly. Opening your email app instead...';location.href='mailto:'+TO+'?subject='+encodeURIComponent(d._subject||('Portfolio message from '+d.name))+'&body='+encodeURIComponent(d.message+'\n\n- '+d.name+' ('+d.email+')')}
+  btn.disabled=false});
+// cursor
+const c=document.getElementById('cur');addEventListener('pointermove',e=>{c.style.left=e.clientX+'px';c.style.top=e.clientY+'px'});
+document.querySelectorAll('a,.pc,.tcard,.ec,.pill').forEach(el=>{el.addEventListener('pointerenter',()=>c.classList.add('big'));el.addEventListener('pointerleave',()=>c.classList.remove('big'))});
+</script>
+</body>
+</html>
